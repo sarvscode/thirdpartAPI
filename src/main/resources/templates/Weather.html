@@ -1,0 +1,31 @@
+<!DOCTYPE >
+<html>  
+
+<head>
+<title>Weather Application </title>
+
+</head>
+
+<body>
+<h2>Weather App</h2>
+<form action="/getWeather" method="get">
+<input type="text" name="city" required placeholder="Enter your City">
+<button type="submit" > Get Weather</button> 
+</form>
+<h2>Weather Details</h2>
+<div th:if="${weather != null}">
+        <h3 th:text="'City: ' + ${weather.name}"></h3>
+        <p th:text="'Temperature: ' + ${weather.main.temp} + ' °C'"></p>
+        <p th:text="'Humidity: ' + ${weather.main.humidity} + '%'"></p>
+        <p th:text="'Condition: ' + ${weather.weather[0].description}"></p>
+    </div>
+    
+   
+</body>
+
+
+
+
+
+
+</html>
